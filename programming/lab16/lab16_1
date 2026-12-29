@@ -1,0 +1,22 @@
+def main():
+    k = int(input())
+    try:
+        f = open("file.txt", "r", encoding = "utf-8")
+    except FileNotFoundError:
+        print("Файл не найден")
+        return
+    with f:
+        lines = f.readlines()
+    if k < 1 or k > len(lines):
+        print("Строки с таким номером нет")
+        return
+    newlines = []
+    for i, line in enumerate(lines, start = 1):
+        newlines.append(line)
+        if i == k:
+            newlines.append("\n")
+    with open("file.txt", "w", encoding = "utf-8") as f:
+        f.writelines(newlines)
+    print(f"Пустая строка вставлена после строки {k}")
+    f.close()
+main()
