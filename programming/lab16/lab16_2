@@ -1,0 +1,40 @@
+import string
+
+prep = set(string.punctuation)
+
+def words(line):
+    words, slovo = [], []
+    for ch in line:
+        if ch == " " or ch == "\t" or ch in prep:
+            if slovo:
+                words.append("".join(slovo))
+                slovo = []
+        else:
+            slovo.append(ch)
+    if slovo:
+        words.append("".join(slovo))
+    return words
+
+def main():
+    k = int(input())
+    try:
+        f = open("file2.txt", "r", encoding = "utf-8")
+    except FileNotFoundError:
+        print("Файл не найден")
+        return
+    sp = []
+    with f:
+        for line in f:
+            for w in words(line):
+                if len(w) == k:
+                    sp.append(w)
+    with open("newfile2.txt", "w", encoding = "utf-8") as new:
+        for w in sp:
+            new.write(w + "\n")
+    if sp:
+        print(f"Найдено {len(sp)} слов длиной {k}, результат в newfile2")
+    else:
+        print(f"Слов длиной {k} не найдено, newfile2 оставлен пустым")
+    f.close()
+    new.close()
+main()
