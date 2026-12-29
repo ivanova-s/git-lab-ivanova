@@ -20,3 +20,5 @@
 
 * [Основы Git и GitHub](certificates/course_1.pdf)
 * [Система контроля версий. Git/Gitlab](certificates/course_2.pdf)
+
+**Сайт:** https://ivanova-s.github.io/git-lab-ivanova/
