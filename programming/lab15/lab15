@@ -7,3 +7,28 @@ def main():
             row.append(int(input()))
         matrix.append(row)
     print(matrix)
+
+    with open("matrix.txt", "w", encoding = "utf-8") as f:
+        for row in matrix:
+            f.write(" ".join(str(x).ljust(4) for x in row) + '\n')
+    
+    try:
+        f = open("matrix.txt", "r", encoding = "utf-8")
+    except FileNotFoundError:
+        print("Файл не найден")
+        return
+    
+    matrix = []
+    with f:
+        for line in f:
+            line = line.strip()
+            row = [int(x) for x in line.split()]
+            matrix.append(row)
+    if not matrix:
+        print("Файл пуст.")
+        return
+    print(matrix)
+    mins = [min(row) for row in matrix]
+    print(mins)
+    f.close()
+main()
