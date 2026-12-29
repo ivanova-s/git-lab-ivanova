@@ -16,3 +16,7 @@
 * `certificates/` — 2 сертификата о прохождении курсов
 * `docs/` — Исходный код страницы для GitHub Pages
 
+## Пройденные курсы
+
+* [Основы Git и GitHub](certificates/course_1.pdf)
+* [Система контроля версий. Git/Gitlab](certificates/course_2.pdf)
